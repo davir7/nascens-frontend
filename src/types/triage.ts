@@ -35,4 +35,6 @@ export type TriageResponse = {
   evidence: NeedEvidence[];
   clarificationNeeded: boolean;
   clarifyingQuestion: string;
+  needsWithServices?: string[];
+  needsWithoutServices?: string[];
 };

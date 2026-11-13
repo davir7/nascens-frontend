@@ -43,10 +43,31 @@ async function post<T>(path: string, body: unknown): Promise<T> {
   }
 }
 
-export function triage(message: string, city: string, state: string) {
-  return post<TriageResponse>("/api/triage", { message, city, state });
+
+export function triage(
+  message: string,
+  city: string,
+  state: string,
+  universityCode?: string | null
+) {
+  return post<TriageResponse>("/api/triage", {
+    message,
+    city,
+    state,
+    ...(universityCode ? { universityCode } : {}),
+  });
 }
 
-export function triageConversation(messages: string[], city: string, state: string) {
-  return post<TriageResponse>("/api/triage/conversation", { messages, city, state });
+export function triageConversation(
+  messages: string[],
+  city: string,
+  state: string,
+  universityCode?: string | null
+) {
+  return post<TriageResponse>("/api/triage/conversation", {
+    messages,
+    city,
+    state,
+    ...(universityCode ? { universityCode } : {}),
+  });
 }

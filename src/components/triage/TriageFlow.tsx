@@ -12,6 +12,8 @@ type Turn = { from: "user" | "nascens"; text: string };
 export function TriageFlow() {
   const [city, setCity] = useState("");
   const [uf, setUf] = useState("");
+  const [studentStatus, setStudentStatus] = useState<"not_informed" | "yes" | "no">("not_informed");
+  const [selectedUniversity, setSelectedUniversity] = useState< "" | "UFC" | "other">("");
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<string[]>([]);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -28,9 +30,19 @@ export function TriageFlow() {
   const limitReached = messages.length >= MAX_USER_MESSAGES;
   const finished = !!result && (!result.clarificationNeeded || result.urgency.detected);
 
-  function reset() {
-    setDraft(""); setMessages([]); setTurns([]); setResult(null); setError(null); setValidation(null);
-  }
+  
+function reset() {
+  setDraft("");
+  setMessages([]);
+  setTurns([]);
+  setResult(null);
+  setError(null);
+  setValidation(null);
+
+  setStudentStatus("not_informed");
+  setSelectedUniversity("");
+}
+
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -45,9 +57,26 @@ export function TriageFlow() {
     const nextMessages = [...messages, text];
     setLoading(true); setError(null);
     try {
-      const res = nextMessages.length === 1
-        ? await triage(text, city.trim(), uf)
-        : await triageConversation(nextMessages, city.trim(), uf);
+      
+const universityCode =
+  studentStatus === "yes" && selectedUniversity === "UFC"
+    ? "UFC"
+    : null;
+
+const res = nextMessages.length === 1
+  ? await triage(
+      text,
+      city.trim(),
+      uf,
+      universityCode
+    )
+  : await triageConversation(
+      nextMessages,
+      city.trim(),
+      uf,
+      universityCode
+    );
+
       setMessages(nextMessages);
       const newTurns: Turn[] = [...turns, { from: "user", text }];
       if (res.clarificationNeeded && !res.urgency.detected && res.clarifyingQuestion) {
@@ -94,6 +123,7 @@ export function TriageFlow() {
         <form onSubmit={submit} noValidate className="mt-8 space-y-5 rounded-2xl border border-border bg-card p-6 shadow-soft md:p-8">
           {!started && (
             <div className="grid gap-4 sm:grid-cols-[1fr_8rem]">
+
               <label className="block text-sm font-semibold">
                 Cidade
                 <input value={city} onChange={(e) => setCity(e.target.value)} autoComplete="address-level2" maxLength={80} className="mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2.5 font-normal outline-none focus:ring-2 focus:ring-ring" placeholder="Ex.: Crateús" />
@@ -107,7 +137,89 @@ export function TriageFlow() {
               </label>
             </div>
           )}
+
+          {!started && (
+            <div className="space-y-4 rounded-xl border border-border bg-background/50 p-5">
+              <div className="space-y-1">
+                <h3 className="text-sm font-semibold text-foreground">
+                  Você é estudante universitária?
+                </h3>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Opcional. Essa informação nos ajuda a encontrar
+                  orientações de apoio da sua instituição.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-5">
+                {[
+                  { value: "yes", label: "Sim" },
+                  { value: "no", label: "Não" },
+                  { value: "not_informed", label: "Prefiro não informar" },
+                ].map((option) => (
+                  <label
+                    key={option.value}
+                    className="flex cursor-pointer items-center gap-2 text-sm"
+                  >
+                    <input
+                      type="radio"
+                      name="university-student"
+                      value={option.value}
+                      checked={studentStatus === option.value}
+                      onChange={() => {
+                        setStudentStatus(
+                          option.value as "yes" | "no" | "not_informed"
+                        );
+                        setSelectedUniversity("");
+                      }}
+                      className="size-4 accent-primary"
+                    />
+                    {option.label}
+                  </label>
+                ))}
+              </div>
+
+              {studentStatus === "yes" && (
+                <div className="space-y-2">
+                  <label
+                    htmlFor="university-select"
+                    className="block text-sm font-semibold"
+                  >
+                    Qual é sua instituição?
+                  </label>
+
+                  <select
+                    id="university-select"
+                    value={selectedUniversity}
+                    onChange={(e) =>
+                      setSelectedUniversity(
+                        e.target.value as "" | "UFC" | "other"
+                      )
+                    }
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-ring"
+                  >
+                    <option value="">Selecione sua instituição</option>
+                    <option value="UFC">
+                      Universidade Federal do Ceará (UFC)
+                    </option>
+                    <option value="other">
+                      Outra instituição de ensino superior
+                    </option>
+                  </select>
+
+                  {selectedUniversity === "other" && (
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      Nosso catálogo universitário está em expansão.
+                      Você continuará recebendo orientações dos
+                      serviços sociais disponíveis.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+          
           <label className="block text-sm font-semibold">
+            
             {awaitingClarification ? "Sua resposta" : "Seu relato"}
             <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={awaitingClarification ? 3 : 6} aria-describedby="contador" className="mt-1.5 w-full resize-y rounded-lg border border-input bg-background px-3 py-2.5 font-normal leading-relaxed outline-none focus:ring-2 focus:ring-ring" placeholder={awaitingClarification ? "Responda com suas palavras..." : "Ex.: Estou grávida, perdi meu emprego e não tenho apoio da família..."} />
           </label>
