@@ -5,3 +5,8 @@ dist/
 .env
 .env.*
 !.env.example
+
+
+# Arquivos gerados pelo build
+.output/
+.wrangler/
