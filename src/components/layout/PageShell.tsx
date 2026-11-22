@@ -8,7 +8,9 @@ export function PageShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <ExperimentalBanner />
       <SiteHeader />
-      <main id="conteudo" className="flex-1">{children}</main>
+      <main id="conteudo" className="flex-1">
+        {children}
+      </main>
       <SiteFooter />
     </div>
   );

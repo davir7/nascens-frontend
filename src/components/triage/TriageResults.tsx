@@ -1,21 +1,11 @@
-
-import {
-  HeartHandshake,
-  Quote,
-  Info,
-  CheckCircle2,
-} from "lucide-react";
+import { HeartHandshake, Quote, Info, CheckCircle2 } from "lucide-react";
 
 import type { TriageResponse } from "@/types/triage";
 import { needLabel } from "@/lib/needs";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { UrgencyAlert } from "./UrgencyAlert";
 
-export function TriageResults({
-  result,
-}: {
-  result: TriageResponse;
-}) {
+export function TriageResults({ result }: { result: TriageResponse }) {
   const urgent = result.urgency.detected;
 
   // Alertas críticos têm prioridade absoluta.
@@ -34,23 +24,16 @@ export function TriageResults({
     Array.isArray(result.needsWithServices) &&
     Array.isArray(result.needsWithoutServices);
 
-  const coveredNeeds = new Set(
-    result.needsWithServices ?? []
-  );
+  const coveredNeeds = new Set(result.needsWithServices ?? []);
 
-  const uncoveredNeeds = new Set(
-    result.needsWithoutServices ?? []
-  );
+  const uncoveredNeeds = new Set(result.needsWithoutServices ?? []);
 
   return (
     <div className="space-y-12">
-
       {/* Necessidades e cobertura */}
       {hasNeeds && (
         <section aria-labelledby="necessidades">
-          <p className="eyebrow">
-            Necessidades identificadas
-          </p>
+          <p className="eyebrow">Necessidades identificadas</p>
 
           <h2
             id="necessidades"
@@ -98,9 +81,9 @@ export function TriageResults({
           </ul>
 
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Essas categorias representam possíveis necessidades
-            identificadas a partir do seu relato. Elas não
-            representam diagnóstico ou avaliação profissional.
+            Essas categorias representam possíveis necessidades identificadas a
+            partir do seu relato. Elas não representam diagnóstico ou avaliação
+            profissional.
           </p>
 
           {hasCoverageData && uncoveredNeeds.size > 0 && (
@@ -114,10 +97,9 @@ export function TriageResults({
               />
 
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Para algumas necessidades, ainda não encontramos
-                serviços correspondentes cadastrados para sua
-                localização. Isso não significa que esses
-                serviços não existam na sua região.
+                Para algumas necessidades, ainda não encontramos serviços
+                correspondentes cadastrados para sua localização. Isso não
+                significa que esses serviços não existam na sua região.
               </p>
             </div>
           )}
@@ -127,10 +109,7 @@ export function TriageResults({
       {/* Evidências */}
       {result.evidence.length > 0 && (
         <section aria-labelledby="evidencias">
-          <h3
-            id="evidencias"
-            className="text-xl font-semibold text-primary"
-          >
+          <h3 id="evidencias" className="text-xl font-semibold text-primary">
             Trechos que fundamentaram a análise
           </h3>
 
@@ -162,24 +141,16 @@ export function TriageResults({
 
       {/* Recomendações */}
       <section aria-labelledby="servicos">
-        <p className="eyebrow">
-          Caminhos de apoio
-        </p>
+        <p className="eyebrow">Caminhos de apoio</p>
 
-        <h2
-          id="servicos"
-          className="mt-3 text-3xl font-medium text-primary"
-        >
+        <h2 id="servicos" className="mt-3 text-3xl font-medium text-primary">
           Serviços cadastrados
         </h2>
 
         {hasServices ? (
           <div className="mt-6 space-y-5">
             {result.services.map((service) => (
-              <ServiceCard
-                key={service.id}
-                service={service}
-              />
+              <ServiceCard key={service.id} service={service} />
             ))}
           </div>
         ) : (
@@ -195,16 +166,15 @@ export function TriageResults({
               </h3>
 
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Nossa base ainda não possui serviços cadastrados
-                compatíveis com sua situação e localização.
-                Isso não significa que não exista apoio na
-                sua região.
+                Nossa base ainda não possui serviços cadastrados compatíveis com
+                sua situação e localização. Isso não significa que não exista
+                apoio na sua região.
               </p>
 
               <p className="text-sm leading-relaxed text-muted-foreground">
-                A rede socioassistencial e os serviços públicos
-                de saúde do município podem oferecer informações
-                sobre alternativas disponíveis.
+                A rede socioassistencial e os serviços públicos de saúde do
+                município podem oferecer informações sobre alternativas
+                disponíveis.
               </p>
             </div>
           </div>
@@ -220,19 +190,17 @@ export function TriageResults({
           />
 
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Um serviço correspondente significa apenas que ele
-            possui uma associação cadastrada com a necessidade
-            identificada. Isso não garante atendimento,
-            disponibilidade, vagas ou concessão de benefícios.
-            Confirme as informações diretamente com a instituição.
+            Um serviço correspondente significa apenas que ele possui uma
+            associação cadastrada com a necessidade identificada. Isso não
+            garante atendimento, disponibilidade, vagas ou concessão de
+            benefícios. Confirme as informações diretamente com a instituição.
           </p>
         </div>
 
         <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-          As informações vêm de fontes institucionais cadastradas
-          e podem mudar. O Nascens está em fase experimental e
-          não substitui atendimento médico, psicológico,
-          jurídico ou assistência profissional.
+          As informações vêm de fontes institucionais cadastradas e podem mudar.
+          O Nascens está em fase experimental e não substitui atendimento
+          médico, psicológico, jurídico ou assistência profissional.
         </p>
       </section>
     </div>

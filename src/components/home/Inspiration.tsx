@@ -1,4 +1,3 @@
-
 import { ArrowUpRight } from "lucide-react";
 
 export function Inspiration() {
@@ -39,16 +38,16 @@ export function Inspiration() {
         <span aria-hidden className="gold-rule mt-6" />
 
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-          Santa Gianna Beretta Molla (1922–1962) foi médica, esposa e mãe.
-          Seu compromisso com a medicina, sua atenção às famílias e seu
-          testemunho de fé inspiram os valores que deram origem ao Nascens:
-          acolhimento, solidariedade, dignidade e respeito à vida.
+          Santa Gianna Beretta Molla (1922–1962) foi médica, esposa e mãe. Seu
+          compromisso com a medicina, sua atenção às famílias e seu testemunho
+          de fé inspiram os valores que deram origem ao Nascens: acolhimento,
+          solidariedade, dignidade e respeito à vida.
         </p>
 
         <figure className="mt-8 border-l-2 border-gold pl-6">
           <blockquote className="font-serif text-2xl italic text-primary">
-            “O amor é o sentimento mais bonito que o Senhor colocou na alma
-            dos homens.”
+            “O amor é o sentimento mais bonito que o Senhor colocou na alma dos
+            homens.”
           </blockquote>
 
           <figcaption className="mt-2 text-sm text-muted-foreground">
