@@ -30,15 +30,6 @@ Por padrão, a aplicação utiliza `http://localhost:8080` como endereço do bac
 
 Para executar os testes automatizados, utilize `npm test`.
 
-### Configuração da inteligência artificial
-
-O Nascens utiliza a API do Google Gemini para interpretação semântica dos relatos.
-
-Para reproduzir integralmente as funcionalidades de inteligência artificial, é necessário obter uma chave própria no Google AI Studio e configurá-la no ambiente do backend, conforme a configuração da aplicação.
-
-Por motivos de segurança, nenhuma chave de API pessoal é disponibilizada no repositório público.
-
-O projeto também possui testes automatizados e foi validado com cenários fictícios. A execução das funcionalidades dependentes do Gemini exige credenciais válidas.
 
 ## Backend
 
